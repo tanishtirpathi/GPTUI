@@ -1,11 +1,11 @@
 :root.cgpt-night-sky-theme {
   --cgpt-font-sans: "Segoe UI", "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --cgpt-font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
-  --cgpt-bg-main: #050607;
-  --cgpt-bg-panel: #0d0f11;
+  --cgpt-bg-main: #000000;
+  --cgpt-bg-panel: #000000;
   --cgpt-bg-panel-soft: rgba(13, 15, 17, 0.9);
   --cgpt-text-main: #e6e6df;
-  --cgpt-message-gray-white: #e9e9e2;
+  --cgpt-message-gray-white: #e9e9e2ee;
 }
 
 :root.cgpt-night-sky-theme body {
@@ -14,10 +14,32 @@
   font-family: var(--cgpt-font-sans) !important;
 }
 
+:root.cgpt-night-sky-theme aside,
+:root.cgpt-night-sky-theme nav[aria-label],
+:root.cgpt-night-sky-theme [data-testid*="sidebar"] {
+  background-color: #050607 !important;
+}
+
 :root.cgpt-night-sky-theme main,
 :root.cgpt-night-sky-theme main > div,
 :root.cgpt-night-sky-theme main article {
   background-color: transparent !important;
+}
+
+:root.cgpt-night-sky-theme main header,
+:root.cgpt-night-sky-theme main div[class*="sticky"][class*="top-0"],
+:root.cgpt-night-sky-theme main section[class*="sticky"][class*="top-0"] {
+  background-color: #050607 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+:root.cgpt-night-sky-theme main form,
+:root.cgpt-night-sky-theme main div[class*="sticky"][class*="bottom-0"],
+:root.cgpt-night-sky-theme main section[class*="sticky"][class*="bottom-0"] {
+  background-color: #050607 !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
 :root.cgpt-night-sky-theme main [role="dialog"],
@@ -36,13 +58,34 @@
   font-family: var(--cgpt-font-sans) !important;
 }
 
+:root.cgpt-night-sky-theme main form textarea,
+:root.cgpt-night-sky-theme main form input,
+:root.cgpt-night-sky-theme main [class*="composer"] textarea,
+:root.cgpt-night-sky-theme main [class*="composer"] input {
+  background-color: #000000 !important;
+  border: none !important;
+  border-radius: 14px !important;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 10px 28px rgba(0, 0, 0, 0.55) !important;
+  color: var(--cgpt-message-gray-white) !important;
+}
+
+:root.cgpt-night-sky-theme #prompt-textarea,
+:root.cgpt-night-sky-theme main div[contenteditable="true"][id*="prompt"],
+:root.cgpt-night-sky-theme main div[data-testid*="composer"] div[contenteditable="true"] {
+  background-color: #000000 !important;
+  border: none !important;
+  border-radius: 14px !important;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 10px 28px rgba(0, 0, 0, 0.55) !important;
+  color: var(--cgpt-message-gray-white) !important;
+}
+
 :root.cgpt-night-sky-theme [data-message-author-role],
 :root.cgpt-night-sky-theme article[data-testid*="conversation-turn"],
 :root.cgpt-night-sky-theme main article,
 :root.cgpt-night-sky-theme .markdown {
-  background-color: rgba(233, 233, 226, 0.05) !important;
+  background-color: transparent !important;
   border: none !important;
-  border-radius: 14px !important;
+  border-radius: 0 !important;
   color: var(--cgpt-message-gray-white) !important;
 }
 
