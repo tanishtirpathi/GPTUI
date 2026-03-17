@@ -1,0 +1,145 @@
+:root.cgpt-night-sky-theme {
+  --cgpt-font-sans: "Segoe UI", "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --cgpt-font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+  --cgpt-bg-main: #0b1017;
+  --cgpt-bg-panel: #131b27;
+  --cgpt-bg-panel-soft: rgba(19, 27, 39, 0.84);
+  --cgpt-border-soft: rgba(255, 255, 255, 0.12);
+  --cgpt-text-main: #e6e6df;
+  --cgpt-message-gray-white: #e9e9e2;
+}
+
+:root.cgpt-night-sky-theme body {
+  background: radial-gradient(circle at 18% 20%, #172236 0%, #0d1421 34%, #080d15 100%) !important;
+  color: var(--cgpt-text-main) !important;
+  font-family: var(--cgpt-font-sans) !important;
+}
+
+:root.cgpt-night-sky-theme #__next,
+:root.cgpt-night-sky-theme main,
+:root.cgpt-night-sky-theme nav,
+:root.cgpt-night-sky-theme aside,
+:root.cgpt-night-sky-theme section,
+:root.cgpt-night-sky-theme article,
+:root.cgpt-night-sky-theme [class*="bg-"] {
+  background-color: transparent !important;
+}
+
+:root.cgpt-night-sky-theme [role="dialog"],
+:root.cgpt-night-sky-theme [data-radix-popper-content-wrapper],
+:root.cgpt-night-sky-theme [class*="popover"],
+:root.cgpt-night-sky-theme [class*="menu"],
+:root.cgpt-night-sky-theme [class*="panel"] {
+  background: var(--cgpt-bg-panel-soft) !important;
+  border: 1px solid var(--cgpt-border-soft) !important;
+  backdrop-filter: blur(8px);
+}
+
+:root.cgpt-night-sky-theme textarea,
+:root.cgpt-night-sky-theme input,
+:root.cgpt-night-sky-theme button {
+  font-family: var(--cgpt-font-sans) !important;
+}
+
+:root.cgpt-night-sky-theme [data-message-author-role],
+:root.cgpt-night-sky-theme article[data-testid*="conversation-turn"],
+:root.cgpt-night-sky-theme main article,
+:root.cgpt-night-sky-theme .markdown {
+  background-color: rgba(235, 235, 230, 0.06) !important;
+  border: 1px solid rgba(235, 235, 230, 0.12) !important;
+  border-radius: 14px !important;
+  color: var(--cgpt-message-gray-white) !important;
+}
+
+:root.cgpt-night-sky-theme [data-message-author-role] p,
+:root.cgpt-night-sky-theme [data-message-author-role] li,
+:root.cgpt-night-sky-theme [data-message-author-role] blockquote,
+:root.cgpt-night-sky-theme [data-message-author-role] pre,
+:root.cgpt-night-sky-theme [data-message-author-role] code {
+  color: var(--cgpt-message-gray-white) !important;
+  font-family: var(--cgpt-font-serif) !important;
+}
+
+:root.cgpt-night-sky-theme a,
+:root.cgpt-night-sky-theme button,
+:root.cgpt-night-sky-theme h1,
+:root.cgpt-night-sky-theme h2,
+:root.cgpt-night-sky-theme h3,
+:root.cgpt-night-sky-theme h4 {
+  font-family: var(--cgpt-font-sans) !important;
+}
+
+:root.cgpt-night-sky-theme #cgpt-night-sky-stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+:root.cgpt-night-sky-theme #cgpt-night-sky-stars::before,
+:root.cgpt-night-sky-theme #cgpt-night-sky-stars::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background-repeat: repeat;
+}
+
+:root.cgpt-night-sky-theme #cgpt-night-sky-stars::before {
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, rgba(255, 255, 255, 0.7) 98%, transparent),
+    radial-gradient(1.6px 1.6px at 140px 90px, rgba(215, 225, 255, 0.6) 98%, transparent),
+    radial-gradient(1.4px 1.4px at 260px 200px, rgba(255, 255, 255, 0.45) 98%, transparent),
+    radial-gradient(1.8px 1.8px at 300px 70px, rgba(245, 248, 255, 0.65) 98%, transparent);
+  background-size: 360px 280px;
+  animation: cgpt-stars-drift 85s linear infinite;
+  opacity: 0.5;
+}
+
+:root.cgpt-night-sky-theme #cgpt-night-sky-stars::after {
+  background-image:
+    radial-gradient(2px 2px at 30px 30px, rgba(255, 255, 255, 0.42) 98%, transparent),
+    radial-gradient(1.2px 1.2px at 120px 120px, rgba(220, 230, 255, 0.35) 98%, transparent),
+    radial-gradient(1.5px 1.5px at 220px 180px, rgba(255, 255, 255, 0.35) 98%, transparent);
+  background-size: 280px 220px;
+  animation: cgpt-stars-twinkle 7s ease-in-out infinite alternate,
+    cgpt-stars-drift-2 110s linear infinite;
+  opacity: 0.55;
+}
+
+@keyframes cgpt-stars-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-140px, -70px, 0);
+  }
+}
+
+@keyframes cgpt-stars-drift-2 {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-80px, -160px, 0);
+  }
+}
+
+@keyframes cgpt-stars-twinkle {
+  from {
+    filter: brightness(0.75);
+  }
+
+  to {
+    filter: brightness(1.1);
+  }
+}
+
+:root.cgpt-night-sky-theme main,
+:root.cgpt-night-sky-theme .overflow-y-auto,
+:root.cgpt-night-sky-theme [class*="scroll"] {
+  position: relative;
+  z-index: 1;
+}
