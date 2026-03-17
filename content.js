@@ -1,9 +1,14 @@
 (() => {
   const ROOT_CLASS = "cgpt-night-sky-theme";
   const STAR_LAYER_ID = "cgpt-night-sky-stars";
+  const STORAGE_KEY = "nightSkyThemeEnabled";
 
-  const applyTheme = () => {
-    document.documentElement.classList.add(ROOT_CLASS);
+  let observer;
+
+  const ensureStarLayer = () => {
+    if (!document.body) {
+      return;
+    }
 
     if (!document.getElementById(STAR_LAYER_ID)) {
       const starLayer = document.createElement("div");
@@ -13,27 +18,68 @@
     }
   };
 
+  const removeStarLayer = () => {
+    const existing = document.getElementById(STAR_LAYER_ID);
+    if (existing) {
+      existing.remove();
+    }
+  };
+
+  const startObserver = () => {
+    if (observer) {
+      return;
+    }
+
+    observer = new MutationObserver(() => {
+      if (!document.documentElement.classList.contains(ROOT_CLASS)) {
+        document.documentElement.classList.add(ROOT_CLASS);
+      }
+      ensureStarLayer();
+    });
+
+    observer.observe(document.documentElement, {
+      childList: true,
+      subtree: true,
+    });
+  };
+
+  const stopObserver = () => {
+    if (observer) {
+      observer.disconnect();
+      observer = undefined;
+    }
+  };
+
+  const setThemeEnabled = (enabled) => {
+    if (enabled) {
+      document.documentElement.classList.add(ROOT_CLASS);
+      ensureStarLayer();
+      startObserver();
+      return;
+    }
+
+    stopObserver();
+    document.documentElement.classList.remove(ROOT_CLASS);
+    removeStarLayer();
+  };
+
+  const initFromStorage = () => {
+    chrome.storage.sync.get({ [STORAGE_KEY]: true }, (result) => {
+      setThemeEnabled(Boolean(result[STORAGE_KEY]));
+    });
+  };
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", applyTheme, { once: true });
+    document.addEventListener("DOMContentLoaded", initFromStorage, { once: true });
   } else {
-    applyTheme();
+    initFromStorage();
   }
 
-  const observer = new MutationObserver(() => {
-    if (!document.documentElement.classList.contains(ROOT_CLASS)) {
-      document.documentElement.classList.add(ROOT_CLASS);
+  chrome.storage.onChanged.addListener((changes, areaName) => {
+    if (areaName !== "sync" || !changes[STORAGE_KEY]) {
+      return;
     }
 
-    if (!document.getElementById(STAR_LAYER_ID) && document.body) {
-      const starLayer = document.createElement("div");
-      starLayer.id = STAR_LAYER_ID;
-      starLayer.setAttribute("aria-hidden", "true");
-      document.body.appendChild(starLayer);
-    }
-  });
-
-  observer.observe(document.documentElement, {
-    childList: true,
-    subtree: true,
+    setThemeEnabled(Boolean(changes[STORAGE_KEY].newValue));
   });
 })();

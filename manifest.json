@@ -3,6 +3,13 @@
   "name": "ChatGPT Night Sky Redesign",
   "description": "Restyles ChatGPT with a darker UI, serif/sans typography, subtle moving stars, and grayish-white message tones.",
   "version": "1.0.0",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_title": "ChatGPT Night Sky Redesign",
+    "default_popup": "popup.html"
+  },
   "content_scripts": [
     {
       "matches": [
